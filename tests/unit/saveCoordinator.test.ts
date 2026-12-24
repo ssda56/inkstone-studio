@@ -18,9 +18,12 @@ async function flushAsync(rounds = 4): Promise<void> {
   for (let i = 0; i < rounds; i++) await realTick();
 }
 
-async function waitFor(predicate: () => boolean | Promise<boolean>, label = 'condition', maxRounds = 800): Promise<void> {
-  for (let i = 0; i < maxRounds; i++) {
+async function waitFor(predicate: () => boolean | Promise<boolean>, label = 'condition', timeoutMs = 10_000): Promise<void> {
+  // Date is fake in these tests; performance.now() provides a real monotonic deadline.
+  const startedAt = performance.now();
+  while (true) {
     if (await predicate()) return;
+    if (performance.now() - startedAt >= timeoutMs) break;
     await realTick();
   }
   throw new Error('Timed out waiting for ' + label);
