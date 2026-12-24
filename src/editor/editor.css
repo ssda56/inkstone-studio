@@ -1,0 +1,59 @@
+/* The workspace owns safe insets and the one effective keyboard offset. */
+.ink-editor, .ink-reading {
+  flex: 1 1 auto; min-height: 0; min-width: 0; width: 100%;
+  background: var(--paper); color: var(--ink-2); font-family: var(--font-reading);
+  font-size: var(--editor-font-size, 17px); line-height: 1.85;
+}
+.ink-editor { overflow: hidden; }
+.ink-editor .cm-editor { height: 100%; outline: none; }
+.ink-editor .cm-editor.cm-focused { outline: none; }
+.ink-editor .cm-scroller { overflow: auto; font: inherit; overscroll-behavior: contain; }
+.ink-editor .cm-content, .ink-reading > div {
+  box-sizing: border-box; width: 100%; max-width: 48rem; margin-inline: auto;
+  padding: 1.15rem clamp(1.25rem, 5.6vw, 2.5rem) max(5rem, 18vh);
+  letter-spacing: .018em; overflow-wrap: anywhere; caret-color: var(--tint);
+}
+.ink-editor .cm-line { padding: 0; }
+.ink-editor .cm-content ::selection, .ink-reading ::selection { background: var(--tint-soft); }
+.ink-editor .cm-placeholder { color: var(--ink-3); }
+.ink-heading, .ink-reading :is(h1,h2,h3,h4,h5,h6) { font: 600 1.13em/1.55 var(--font-display); color: var(--ink); }
+.ink-h1, .ink-reading h1 { font-size: 1.58em; }
+.ink-h2, .ink-reading h2 { font-size: 1.32em; }
+.ink-strong { font-weight: 700; color: var(--ink); }
+.ink-emphasis { font-style: italic; }
+.ink-strike { text-decoration: line-through; color: var(--ink-3); }
+.ink-link, .ink-reading a { color: var(--tint); text-decoration: underline; text-underline-offset: .18em; }
+.ink-editor .cm-line.ink-quote, .ink-reading blockquote { border-inline-start: 3px solid var(--tint); padding-inline-start: .8em; color: var(--ink-3); }
+.ink-code, .ink-reading code { font: .88em/1.6 var(--font-mono); background: var(--wash); color: var(--seal); padding: .12em .25em; border-radius: .28em; }
+.ink-task, .ink-reading input[type=checkbox] { width: 1em; height: 1em; vertical-align: -.12em; accent-color: var(--tint); }
+.ink-rule { display: inline-block; vertical-align: middle; width: 100%; border-top: 1px solid var(--rule); }
+.ink-image-card { display: inline-flex; align-items: center; gap: .5em; padding: 0 .6em; max-width: 88%; overflow: hidden; white-space: nowrap; vertical-align: middle; background: var(--tint-soft); color: var(--tint); font: .8em/1.9 var(--font-ui); border-radius: .5em; }
+.ink-image-card img { height: 1.6em; width: 2em; object-fit: cover; border-radius: .22em; }
+.ink-inline-math { display: inline-block; vertical-align: middle; max-width: 100%; max-height: 2.3em; overflow: hidden; }
+
+.ink-toolbar, .ink-actions { display: flex; align-items: center; min-width: 0; }
+.ink-toolbar { flex: none; background: var(--paper); border-top: 1px solid var(--rule); color: var(--ink-2); }
+.ink-actions { flex: 1; overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain; }
+.ink-toolbar button { display: grid; place-items: center; flex: 0 0 44px; height: 44px; font: 600 16px var(--font-mono); touch-action: manipulation; }
+.ink-toolbar button:active { background: var(--tint-soft); color: var(--tint); }
+.ink-toolbar button:disabled { opacity: .4; }
+.ink-toolbar > button { border-inline-start: 1px solid var(--rule); color: var(--tint); }
+
+.ink-reading { overflow-y: auto; overscroll-behavior: contain; }
+.ink-reading :is(h1,h2,h3,h4,h5,h6) { margin-block: 1.1em .5em; }
+.ink-reading > div > :first-child { margin-top: 0; }
+.ink-reading :is(p,pre,ul,ol,blockquote,hr,table) { margin-block: .9em; }
+.ink-reading hr { border-color: var(--rule); }
+.ink-reading :is(pre,table,.math-block) { display: block; overflow-x: auto; max-width: 100%; }
+.ink-reading pre { background: var(--wash); padding: .9em; border-radius: .55em; font: .88em/1.7 var(--font-mono); }
+.ink-reading pre code { background: none; padding: 0; color: var(--ink-2); font-size: inherit; }
+.ink-reading ul { list-style: disc; padding-left: 1.4em; }
+.ink-reading ol { list-style: decimal; padding-left: 1.4em; }
+.ink-reading .task-list-item { list-style-type: none; }
+.ink-reading .task-list-item > input:first-child { margin-left: -1.35em; }
+.ink-reading table { border-collapse: collapse; }
+.ink-reading :is(th,td) { border: 1px solid var(--rule); padding: .45em .75em; }
+.ink-reading th { background: var(--wash); color: var(--ink); }
+.ink-reading img { max-width: 100%; border-radius: .45em; margin: .75em auto; }
+.ink-reading .mermaid-diagram { padding: .3em; background: transparent; }
+.ink-reading .mermaid-diagram svg { margin: auto; height: auto; }

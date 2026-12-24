@@ -36,6 +36,22 @@ npm run build
 npx cap sync android
 ```
 
+## 真机验收状态：待验证
+
+截至当前功能分支，以下真机项均**尚未完成真机实测，全部为待验证**。即使自动化测试、浏览器 E2E（Playwright Chromium 390×844）与 `npx cap sync android` 全部通过，也只能说明对应自动化检查或 Capacitor 工程同步已完成，**不能替代真机验收**，也不代表 APK 已成功构建、安装、升级或在真机运行通过。
+
+以下清单对应 [ARCHITECTURE.md §7.3](ARCHITECTURE.md) 的全部 7 项真机验收必测项：
+
+- [ ] **待验证**：中文输入法连续输入与长句拼音联想（无吞字、无光标跳动）
+- [ ] **待验证**：10 万字长文滚动、编辑与搜索流畅度
+- [ ] **待验证**：软键盘弹出/收起与吸顶快捷栏贴合（无重复叠高）及系统返回手势单层消费
+- [ ] **待验证**：连续输入与写盘瞬间强杀 App，重启后草稿自动恢复或冲突双副本保留
+- [ ] **待验证**：飞行模式完全离线运行（编辑、阅读、KaTeX/Mermaid、全套 5 种导出：Markdown、HTML、DOCX、PNG 长图、整库 ZIP）
+- [ ] **待验证**：相同签名递增 `versionCode` 的第二个 APK 覆盖升级（既有文稿与设置零丢失）
+- [ ] **待验证**：整库 ZIP 导出至外部存储并清空/重装后完整恢复，以及 DOCX 在真实 Word/WPS 中打开核验
+
+> 真机实测完成前，不得将上述项目改为已通过；后续实测请记录机型、Android 版本、APK 版本与可复核的结果。
+
 ## 云端自动构建 Android APK
 
 推送代码到 GitHub 后，`.github/workflows/android-apk.yml` 会自动使用 Node 22 + Temurin JDK 21 运行全部前端门禁、同步 Capacitor Android 工程并产出可安装的 `.apk` 安装包（配置 Release Keystore Secrets 后自动产出签名发布包）。

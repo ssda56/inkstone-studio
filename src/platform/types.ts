@@ -97,6 +97,8 @@ export interface AssetBlobRecord {
   assetId: string;
   data: Blob;
   mimeType: string;
+  /** Cross-runtime byte mirror for environments whose structured clone drops Blob wrappers. */
+  bytes?: ArrayBuffer;
 }
 
 export interface SettingRecord {
@@ -158,8 +160,14 @@ export interface SaveCoordinator {
   recoverOnStartup(): Promise<StartupRecoveryReport>;
 }
 
+export interface StartupRecoveryOptions {
+  onAutoRecoverDraft?: (noteId: string, draft: RecoveryDraft, meta: NoteMeta) => Promise<void>;
+  onConflictDraft?: (noteId: string, draft: RecoveryDraft, meta: NoteMeta, copyNoteId?: string) => Promise<void>;
+}
+
 export interface StorageAdapter {
   readonly mode: 'capacitor' | 'web';
+  readonly isReadOnly?: boolean;
 
   listNotebooks(): Promise<NotebookRecord[]>;
   createNotebook(name: string, color?: string): Promise<NotebookRecord>;
@@ -188,6 +196,19 @@ export interface StorageAdapter {
   saveImageAsset(noteId: string, file: Blob, ext: string): Promise<AssetRecord>;
   resolveAssetUrl(relativePath: string): Promise<string>;
   gcUnreferencedAssets(candidateAssetIds: string[]): Promise<number>;
+
+  // Optional extensions for callers that need direct pin/tag/backup/recovery management.
+  setNotePinned?(noteId: string, isPinned: boolean): Promise<void>;
+  setNoteTags?(noteId: string, tags: NoteTagRecord[]): Promise<void>;
+  getSnapshot?(snapshotId: string): Promise<SnapshotRecord | null>;
+  saveSnapshot?(noteId: string, content: string, reason: SnapshotReason): Promise<SnapshotRecord>;
+  deleteSnapshot?(snapshotId: string): Promise<void>;
+  getAssetByRelativePath?(relativePath: string): Promise<AssetRecord | null>;
+  readAssetBlob?(assetId: string): Promise<Blob | null>;
+  listAssets?(): Promise<AssetRecord[]>;
+  listAllSnapshots?(): Promise<SnapshotRecord[]>;
+  cleanupTempFile?(tempPath: string): Promise<void>;
+  runStorageRecoveryCheck?(options?: StartupRecoveryOptions): Promise<StartupRecoveryReport>;
 }
 
 export interface NativeBridge {
