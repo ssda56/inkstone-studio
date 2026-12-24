@@ -4,6 +4,7 @@ import { installGlobalDiagnosticHandlers } from '@/platform/diagnostics';
 import { App } from './App';
 import './theme/tokens.css';
 import './theme/typography.css';
+import './theme/mobile.css';
 
 installGlobalDiagnosticHandlers();
 

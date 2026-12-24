@@ -8,6 +8,12 @@ dist-ssr/
 coverage/
 .vite/
 
+# Automated test / E2E artifacts (never commit generated reports or failure evidence)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
 # Logs & caches
 *.log
 npm-debug.log*

@@ -15,7 +15,11 @@ export default defineConfig({
     outDir: 'dist',
   },
   test: {
-    environment: 'node',
-    include: ['tests/unit/**/*.test.ts'],
+    environment: 'jsdom',
+    setupFiles: ['./tests/setup.ts'],
+    include: ['tests/unit/**/*.test.{ts,tsx}'],
+    clearMocks: true,
+    restoreMocks: true,
+    testTimeout: 15_000,
   },
 });

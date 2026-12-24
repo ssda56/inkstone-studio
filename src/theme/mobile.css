@@ -1,0 +1,169 @@
+/* Inkstone Mobile · layout primitives for the dual main screens and sheets. */
+
+/*
+ * Bundled OFL Chinese book face served from this app's own /fonts directory.
+ * Keeps reading/display typography fully offline: no Google Fonts or CDN fetch.
+ * Exports register the same family from inline binary data in exportStyles.ts.
+ */
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("/fonts/NotoSerifSC-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background-color: var(--desk);
+}
+
+#root {
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ink-safe-top { padding-top: var(--safe-top); }
+.ink-safe-bottom { padding-bottom: var(--safe-bottom); }
+.ink-safe-x {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.ink-desk {
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, var(--tint-soft) 0%, transparent 58%),
+    radial-gradient(60% 45% at 100% 0%, var(--wash) 0%, transparent 70%);
+}
+
+.ink-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ink-scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ink-scrollbar-none::-webkit-scrollbar { display: none; }
+
+.ink-tap {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ink-chip-active {
+  background-color: var(--tint);
+  border-color: var(--tint);
+  color: var(--on-tint);
+}
+
+.ink-card {
+  background-color: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: var(--card-shadow);
+}
+
+.ink-clamp-1,
+.ink-clamp-2,
+.ink-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ink-note-body mark {
+  background-color: var(--tint-soft);
+  color: var(--tint);
+  border-radius: 0.2em;
+  padding: 0 0.08em;
+}
+
+.ink-clamp-1 { -webkit-line-clamp: 1; }
+.ink-clamp-2 { -webkit-line-clamp: 2; }
+.ink-clamp-3 { -webkit-line-clamp: 3; }
+
+.ink-sheet-panel {
+  max-height: min(86dvh, 780px);
+  background-color: var(--paper);
+  box-shadow: var(--sheet-shadow);
+  animation: ink-sheet-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ink-fade-in { animation: ink-fade-in 0.18s ease-out; }
+.ink-spin { animation: ink-spin 0.9s linear infinite; }
+
+@keyframes ink-sheet-up {
+  from { transform: translateY(26px); }
+  to { transform: translateY(0); }
+}
+@keyframes ink-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ink-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-sheet-panel,
+  .ink-fade-in,
+  .ink-spin { animation: none; }
+}
+
+/* The workspace owns typography overrides for both CM6 and pure reading. */
+.workspace-pane .ink-editor,
+.workspace-pane .ink-reading {
+  font-size: var(--editor-font-size, 17px);
+  line-height: var(--editor-line-height, 1.85);
+}
+
+.workspace-pane .ink-editor .cm-content,
+.workspace-pane .ink-reading > div {
+  padding-bottom: 3.5rem;
+}
+
+.workspace-reading .ink-reading {
+  border-radius: 1rem;
+}
+
+/* Keep the fixed-width keyboard toolbar buttons on one line (e.g. the task-list glyph). */
+.workspace-pane .ink-toolbar button {
+  white-space: nowrap;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+
+/* Focus visibility for keyboard / accessibility users. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--tint);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--tint);
+}
+
+@media (min-width: 640px) {
+  .ink-sheet-panel {
+    margin-left: auto;
+    margin-right: auto;
+    width: min(100%, 34rem);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+/* Plain text fallback for very narrow (320px) devices. */
+.ink-break { overflow-wrap: anywhere; word-break: break-word; }
