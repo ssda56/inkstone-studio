@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-ssr/
+coverage/
+.vite/
+
+# Logs & caches
+*.log
+npm-debug.log*
+.eslintcache
+*.tsbuildinfo
+
+# Local env & secrets
+.env
+.env.local
+.env.*.local
+*.keystore
+*.jks
+key.properties
+
+# Android build artifacts (keep android/ project skeleton tracked!)
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-ui);
+    background-color: var(--desk);
+    color: var(--ink);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.safe-pt {
+  padding-top: var(--safe-top);
+}
+
+.safe-pb {
+  padding-bottom: var(--safe-bottom);
+}
+
+.paper-sheet {
+  background-color: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+.reading-prose {
+  font-family: var(--font-reading);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.reading-prose h1,
+.reading-prose h2,
+.reading-prose h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 500;
+}
