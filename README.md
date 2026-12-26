@@ -1,5 +1,9 @@
 # Inkstone Mobile (`inkstone-studio`)
 
+> **📥 [下载 Inkstone Mobile Debug #5 APK（Android 7+）](https://github.com/ssda56/inkstone-studio/releases/download/mobile-debug-5/Inkstone-Mobile-debug-5.apk)**
+>
+> 本安装包为 **Debug 测试版，非正式版**，真机运行仍**待验证**。下载后请在手机上打开 APK，按系统提示安装；若与已安装版本的签名不同，请先备份数据，**勿直接卸载**现有版本。
+
 > 纯端侧离线青花 / 墨玉双境 Markdown 移动写作工作台（React 19 + TypeScript + Vite + Tailwind + Zustand + CodeMirror 6 + Capacitor 7 Android）
 
 设计灵感来自开源桌面写作工作台 [Inkstone](https://github.com/gkutrde/inkstone)（MIT License），面向 Android 手机端独立重写，聚焦单手交互、防丢稿崩溃恢复、中文输入法稳定体验与完全离线运行。
